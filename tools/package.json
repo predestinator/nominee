@@ -1,0 +1,17 @@
+{
+  "name": "nominee-tools",
+  "version": "1.0.0",
+  "description": "Local Reactive relayer, demo recorder, testnet tx collector",
+  "scripts": {},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "ethers": "^6.17.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1"
+  },
+  "private": true
+}

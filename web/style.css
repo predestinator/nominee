@@ -1,0 +1,29 @@
+:root { --bg:#0f1115; --card:#171a21; --line:#262b36; --fg:#e8e6e1; --mute:#8b93a3; --ok:#7bd88f; --warn:#ffcc66; --bad:#ff7a7a; --acc:#9ab8ff; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { padding:28px 32px 8px; }
+.brand { font-size:28px; font-weight:700; letter-spacing:-.5px; }
+.sub { color:var(--mute); }
+main { padding:16px 32px; display:flex; flex-direction:column; gap:16px; max-width:980px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; }
+.grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.label { color:var(--mute); font-size:12px; text-transform:uppercase; letter-spacing:.08em; margin-bottom:6px; }
+.big { font-size:26px; font-weight:650; }
+.countdown { font-size:44px; font-variant-numeric:tabular-nums; font-weight:700; margin:4px 0 10px; }
+.bar { height:8px; background:#0b0d11; border-radius:6px; overflow:hidden; margin-bottom:10px; }
+#barFill { height:100%; width:0; background:var(--ok); transition:width .6s, background .6s; }
+.row { display:flex; gap:24px; flex-wrap:wrap; }
+.small { font-size:13px; color:var(--mute); }
+.small b { color:var(--fg); font-weight:600; }
+.mono { font-family: ui-monospace, Menlo, monospace; font-size:12px; }
+button { margin-top:14px; background:var(--acc); color:#0f1115; border:0; border-radius:8px; padding:10px 16px; font-weight:650; cursor:pointer; }
+button:disabled { opacity:.4; cursor:default; }
+.alive .big { color:var(--ok); } .warning .big { color:var(--warn); } .warning #barFill { background:var(--warn); }
+.released .big { color:var(--acc); } .released #barFill { background:var(--acc); }
+ul { margin:0; padding-left:18px; } li { margin:2px 0; }
+#log { margin:0; padding-left:0; list-style:none; max-height:340px; overflow:auto; font-family: ui-monospace, Menlo, monospace; font-size:12.5px; }
+#log li { padding:5px 0; border-bottom:1px dashed var(--line); display:grid; grid-template-columns:76px 86px 1fr; gap:8px; }
+#log .t { color:var(--mute); } #log .k-origin { color:var(--ok); } #log .k-reactive { color:var(--warn); } #log .k-callback { color:var(--acc); }
+#log a { color:var(--mute); }
+footer { padding:8px 32px 32px; }
+@media (max-width:720px) { .grid { grid-template-columns:1fr; } main, header, footer { padding-left:16px; padding-right:16px; } }

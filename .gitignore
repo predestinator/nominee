@@ -1,0 +1,8 @@
+.env
+out/
+cache/
+broadcast/*/31337/
+node_modules/
+notes/*.html
+demo/raw/
+notes/
