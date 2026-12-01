@@ -40,15 +40,29 @@ Without Reactive this needs a keeper bot or a centralised service that has to st
 - A static dashboard showing the countdown, the vault, the nominees and a live log of origin events, reactive transactions and callbacks
 
 ## Deployed contracts (Reactive Lasna + Ethereum Sepolia)
-- NomineeReactive (Lasna): TODO
-- NomineeVault (Sepolia): TODO
+- NomineeReactive (Lasna): [`0x38d8f305664234d8B2Aa9f60dbC2d2adf13Fc0FA`](https://lasna.reactscan.net/address/0x38d8f305664234d8B2Aa9f60dbC2d2adf13Fc0FA) (deploy tx [0xdebcaa39…](https://lasna.reactscan.net/tx/0xdebcaa399e4f05b581a4f5e29c7a7fde86c6081b0dc3424eae5746d83b367d94))
+- NomineeVault (Sepolia): [`0x0f7336A8aD759246Dc9c0826cFe8aE97a9599a2d`](https://sepolia.etherscan.io/address/0x0f7336A8aD759246Dc9c0826cFe8aE97a9599a2d) (deploy tx [0x8c0f8498…](https://sepolia.etherscan.io/tx/0x8c0f8498bb03f6092a64e64ad6de5f332b21fec4b50f1be206d794152f198750))
+- Callback fees prepaid at the Sepolia callback proxy: [0x65f2a5c0…](https://sepolia.etherscan.io/tx/0x65f2a5c059f44e2814143f7daffb41d98b2edececbdafb2a7941869a7432b979)
+- `configure()` on Lasna (subscriptions created): [0x83fe057d…](https://lasna.reactscan.net/tx/0x83fe057d2a2857e2290e018f63c766639dd29c282f4e2317184ce4c16e02fde5)
+
+Demo settings: 900 s timeout, 420 s warning window, 0.005 ETH estate split 60/40.
 
 ## Transactions showing the loop
-See `deployments/testnet-txs.md`. TODO: paste the CheckIn, react, WarnRequested, warn() callback, ReleaseRequested, release() callback and Done rows here.
+| time (IST, 1 Dec 2026) | chain | step | tx |
+|---|---|---|---|
+| 09:28:36 | Sepolia | Owner calls `checkIn()`, vault emits `CheckIn` | [0x67aa5170…](https://sepolia.etherscan.io/tx/0x67aa51708e1c26d89f0def942420d28edfe2f7cc3880d4bb9338e31dd3a71893) |
+| 09:28:35 | Lasna | `react()` records the sign of life (`Seen`) | [0x526008fb…](https://lasna.reactscan.net/tx/0x526008fbb530e12949ae79b83964de60b3726573b1340f7253f565645738a6a9) |
+| 09:36:44 | Lasna | Cron tick: owner silent 8 min, `WarnRequested` | [0xcee9febe…](https://lasna.reactscan.net/tx/0xcee9febeb996a9a8e1b6b6445d0045b4f43179727ef154e3cd66250878a5d6e9) |
+| 09:36:48 | Sepolia | `warn()` callback via the callback proxy, vault emits `Warning` | [0x3dd62f44…](https://sepolia.etherscan.io/tx/0x3dd62f441708955b9c0671f1fbb431fb464b72e96fef50f7982f1ca139b36a47) |
+| 09:43:56 | Lasna | Cron tick: timeout hit, `ReleaseRequested` | [0x5033dd5e…](https://lasna.reactscan.net/tx/0x5033dd5e780ce92726e516f5fa160b75c4d3184a8ee8d394145d0575ac56e174) |
+| 09:44:00 | Sepolia | `release()` callback, 0.003 ETH to nominee A and 0.002 ETH to nominee B, vault emits `Released` | [0x0d661528…](https://sepolia.etherscan.io/tx/0x0d6615280731dce11206f9625f5779daa2084ffa56b9df67bfbed4e6d6fe7e04) |
+| 09:44:00 | Lasna | `react()` sees `Released`, unsubscribes from cron (`Done`) | [0x60182f09…](https://lasna.reactscan.net/tx/0x60182f09e109175c77b73cd8af9f45ba70e04fd236f8a883dbe0457e2dfdf28c) |
+
+(The Lasna `Seen` block timestamp reads one second before the Sepolia block that carried the `CheckIn`; the two chains' clocks differ slightly.) Full raw list: `deployments/testnet-txs.md`.
 
 ## Links
 - Repo: TODO (github.com/Predestinator/nominee)
-- Demo video: TODO
+- Demo video: TODO upload `demo/nominee-testnet-demo.mp4` (2:29, live Sepolia + Lasna run) and paste the link
 - Dashboard: TODO (predestinator.github.io/nominee)
 
 ## Next steps

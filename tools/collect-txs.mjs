@@ -7,27 +7,32 @@ const cfg = JSON.parse(fs.readFileSync("../deployments/testnet.json", "utf8"));
 const SYSTEM = "0x8888888888888888888888888888888888888888";
 const origin = new ethers.JsonRpcProvider(cfg.rpc);
 const reactive = new ethers.JsonRpcProvider(cfg.reactiveRpc);
-const vault = new ethers.Interface(["event CheckIn(address indexed owner)", "event Warning(uint256 releaseAt)", "event Released(uint256 ethAmount)", "event Deposit(address indexed from, uint256 amount)"]);
+const vault = new ethers.Interface(["event CheckIn(address indexed owner)", "event Warning(uint256 releaseAt)", "event Released(uint256 ethAmount)", "event Deposit(address indexed from, uint256 amount)", "event NomineesSet(address[] wallets, uint16[] bps)", "event TokenAdded(address indexed token)"]);
 const rsc = new ethers.Interface(["event Seen(uint256 at, uint256 originTx)", "event WarnRequested(uint256 releaseAt)", "event ReleaseRequested(uint256 silentFor)", "event Done()"]);
 const system = new ethers.Contract(SYSTEM, ["function getCallbacks(uint256) view returns (tuple(uint256 blockNumber, address sender, uint256 index, uint256 chainId, uint256 txHash, bytes err)[])"], reactive);
 
-async function logs(provider, address, blocks) {
+// Scan from the block the contract was deployed in, in 5000-block pages
+// (public RPCs prune or cap wide eth_getLogs ranges).
+async function logs(provider, address, deployTx) {
   const head = await provider.getBlockNumber();
+  const start = (await provider.getTransactionReceipt(deployTx)).blockNumber;
   const out = [];
-  for (let to = head; to > head - blocks; to -= 5000) {
-    out.push(...(await provider.getLogs({ address, fromBlock: Math.max(0, to - 4999), toBlock: to })));
+  for (let from = start; from <= head; from += 5000) {
+    out.push(...(await provider.getLogs({ address, fromBlock: from, toBlock: Math.min(head, from + 4999) })));
   }
   return out;
 }
 
 const rows = [];
-for (const l of await logs(origin, cfg.vault, Number(process.env.ORIGIN_BLOCKS ?? 20000))) {
+for (const l of await logs(origin, cfg.vault, cfg.txs.deployVault)) {
   const ev = vault.parseLog(l);
+  if (!ev) continue;
   const b = await origin.getBlock(l.blockNumber);
   rows.push({ ts: b.timestamp, chain: "Sepolia", what: ev.name, link: `${cfg.explorer}/tx/${l.transactionHash}` });
 }
-for (const l of await logs(reactive, cfg.reactive, Number(process.env.REACTIVE_BLOCKS ?? 30000))) {
+for (const l of await logs(reactive, cfg.reactive, cfg.txs.deployReactive)) {
   const ev = rsc.parseLog(l);
+  if (!ev) continue;
   const b = await reactive.getBlock(l.blockNumber);
   let extra = "";
   if (ev.name === "WarnRequested" || ev.name === "ReleaseRequested") {

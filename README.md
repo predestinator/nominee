@@ -8,6 +8,15 @@ There is no server and no keeper bot. The reactive contract on Reactive Network 
 
 ![demo](demo/nominee-local-demo.gif)
 
+## Live on testnet
+
+| contract | network | address |
+|---|---|---|
+| NomineeReactive | Reactive Lasna | [`0x38d8f305664234d8B2Aa9f60dbC2d2adf13Fc0FA`](https://lasna.reactscan.net/address/0x38d8f305664234d8B2Aa9f60dbC2d2adf13Fc0FA) |
+| NomineeVault | Ethereum Sepolia | [`0x0f7336A8aD759246Dc9c0826cFe8aE97a9599a2d`](https://sepolia.etherscan.io/address/0x0f7336A8aD759246Dc9c0826cFe8aE97a9599a2d) |
+
+One full loop ran on 1 Dec 2026 with a 15-minute timeout: check-in, warning callback at 8 minutes, release callback at 15 minutes paying 0.003 ETH and 0.002 ETH to the two nominees, then the reactive contract unsubscribed from cron. Every transaction is listed with explorer links in [`deployments/testnet-txs.md`](deployments/testnet-txs.md). The run is recorded in `demo/nominee-testnet-demo.mp4` (idle stretches sped up 16x); `demo/nominee-local-demo.mp4` is the same story on the local stack.
+
 ## How it works
 
 ```
@@ -46,6 +55,7 @@ scripts/local-up.sh         anvil + mocks + both contracts
 tools/local-reactive.mjs    plays Reactive Network locally (log relay, cron, callbacks)
 scripts/deploy-testnet.sh   Lasna + Sepolia deployment
 tools/collect-txs.mjs       pulls the testnet loop into a table with explorer links
+tools/record-testnet.mjs    records the dashboard during a live testnet loop
 web/                        static dashboard (GitHub Pages ready)
 demo/                       recorded demo
 ```
