@@ -15,5 +15,7 @@
     "deployVault": "0x8c0f8498bb03f6092a64e64ad6de5f332b21fec4b50f1be206d794152f198750",
     "fundCallbacks": "0x65f2a5c059f44e2814143f7daffb41d98b2edececbdafb2a7941869a7432b979",
     "configure": "0x83fe057d2a2857e2290e018f63c766639dd29c282f4e2317184ce4c16e02fde5"
-  }
+  },
+  "originFromBlock": 12247827,
+  "reactiveFromBlock": 9666646
 }
