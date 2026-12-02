@@ -8,6 +8,10 @@ There is no server and no keeper bot. The reactive contract on Reactive Network 
 
 ![demo](demo/nominee-local-demo.gif)
 
+- Live dashboard (reads the Sepolia + Lasna deployment below): https://predestinator.github.io/nominee/
+- Demo video (2:29, live testnet run): YOUTUBE_LINK_TODO
+- Repo: https://github.com/predestinator/nominee
+
 ## Live on testnet
 
 | contract | network | address |
@@ -56,7 +60,7 @@ tools/local-reactive.mjs    plays Reactive Network locally (log relay, cron, cal
 scripts/deploy-testnet.sh   Lasna + Sepolia deployment
 tools/collect-txs.mjs       pulls the testnet loop into a table with explorer links
 tools/record-testnet.mjs    records the dashboard during a live testnet loop
-web/                        static dashboard (GitHub Pages ready)
+web/                        static dashboard (served by GitHub Pages from the gh-pages branch)
 demo/                       recorded demo
 ```
 

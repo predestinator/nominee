@@ -61,9 +61,9 @@ Demo settings: 900 s timeout, 420 s warning window, 0.005 ETH estate split 60/40
 (The Lasna `Seen` block timestamp reads one second before the Sepolia block that carried the `CheckIn`; the two chains' clocks differ slightly.) Full raw list: `deployments/testnet-txs.md`.
 
 ## Links
-- Repo: TODO (github.com/Predestinator/nominee)
-- Demo video: TODO upload `demo/nominee-testnet-demo.mp4` (2:29, live Sepolia + Lasna run) and paste the link
-- Dashboard: TODO (predestinator.github.io/nominee)
+- Repo: https://github.com/predestinator/nominee
+- Demo video: YOUTUBE_LINK_TODO
+- Dashboard: https://predestinator.github.io/nominee/
 
 ## Next steps
 - Multiple vaults per reactive contract, so one subscription set serves many families
