@@ -62,7 +62,7 @@ Demo settings: 900 s timeout, 420 s warning window, 0.005 ETH estate split 60/40
 
 ## Links
 - Repo: https://github.com/predestinator/nominee
-- Demo video: YOUTUBE_LINK_TODO
+- Demo video: https://youtu.be/wL21Tjgss3c
 - Dashboard: https://predestinator.github.io/nominee/
 
 ## Next steps

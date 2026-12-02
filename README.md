@@ -9,7 +9,7 @@ There is no server and no keeper bot. The reactive contract on Reactive Network 
 ![demo](demo/nominee-local-demo.gif)
 
 - Live dashboard (reads the Sepolia + Lasna deployment below): https://predestinator.github.io/nominee/
-- Demo video (2:29, live testnet run): YOUTUBE_LINK_TODO
+- Demo video (2:29, live testnet run): https://youtu.be/wL21Tjgss3c
 - Repo: https://github.com/predestinator/nominee
 
 ## Live on testnet
