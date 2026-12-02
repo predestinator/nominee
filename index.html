@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nominee · crypto that reaches your family</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Nominee</div>
+  <div class="sub">If you go quiet, Reactive Network hands your vault to the people you named.</div>
+</header>
+
+<main>
+  <section class="card status" id="statusCard">
+    <div class="label">Status</div>
+    <div class="big" id="status">loading…</div>
+    <div class="countdown" id="countdown"></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="row small">
+      <span>Last sign of life <b id="lastSeen">–</b></span>
+      <span>Timeout <b id="timeout">–</b></span>
+      <span>Warning window <b id="warnWin">–</b></span>
+    </div>
+    <button id="checkIn" disabled>I'm alive · check in</button>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="label">Vault on <span id="chainName">origin</span></div>
+      <div class="big" id="balance">–</div>
+      <div id="tokenList" class="small"></div>
+      <div class="small mono" id="vaultAddr"></div>
+    </div>
+    <div class="card">
+      <div class="label">Nominees</div>
+      <ul id="nominees"></ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="label">Loop log · origin events, reactive transactions, callbacks</div>
+    <ol id="log"></ol>
+  </section>
+</main>
+
+<footer class="small">
+  Vault <span class="mono" id="fVault"></span> · Reactive contract <span class="mono" id="fRsc"></span>
+</footer>
+
+<script src="vendor/ethers.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

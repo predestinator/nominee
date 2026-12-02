@@ -1,0 +1,19 @@
+{
+  "network": "sepolia+lasna",
+  "rpc": "https://ethereum-sepolia-rpc.publicnode.com",
+  "chainId": 11155111,
+  "reactiveRpc": "https://lasna-rpc.rnk.dev/",
+  "reactive": "0x38d8f305664234d8B2Aa9f60dbC2d2adf13Fc0FA",
+  "vault": "0x0f7336A8aD759246Dc9c0826cFe8aE97a9599a2d",
+  "owner": "0x6785B70210c9cf34517d87f502DF9fB97F4074F1",
+  "timeout": 900,
+  "warn": 420,
+  "explorer": "https://sepolia.etherscan.io",
+  "reactiveExplorer": "https://lasna.reactscan.net",
+  "txs": {
+    "deployReactive": "0xdebcaa399e4f05b581a4f5e29c7a7fde86c6081b0dc3424eae5746d83b367d94",
+    "deployVault": "0x8c0f8498bb03f6092a64e64ad6de5f332b21fec4b50f1be206d794152f198750",
+    "fundCallbacks": "0x65f2a5c059f44e2814143f7daffb41d98b2edececbdafb2a7941869a7432b979",
+    "configure": "0x83fe057d2a2857e2290e018f63c766639dd29c282f4e2317184ce4c16e02fde5"
+  }
+}
