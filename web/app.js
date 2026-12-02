@@ -47,8 +47,8 @@ async function init() {
   $("vaultAddr").textContent = cfg.vault;
   $("fVault").textContent = short(cfg.vault);
   $("fRsc").textContent = short(cfg.reactive);
-  fromOrigin = Math.max(0, (await origin.getBlockNumber()) - (cfg.logBlocks ?? 4000));
-  fromReactive = Math.max(0, (await reactive.getBlockNumber()) - (cfg.logBlocks ?? 4000));
+  fromOrigin = cfg.originFromBlock ?? Math.max(0, (await origin.getBlockNumber()) - (cfg.logBlocks ?? 4000));
+  fromReactive = cfg.reactiveFromBlock ?? Math.max(0, (await reactive.getBlockNumber()) - (cfg.logBlocks ?? 4000));
   $("checkIn").disabled = !window.ethereum;
   $("checkIn").onclick = checkIn;
   await refresh();
@@ -121,9 +121,15 @@ const LABELS = {
 
 async function pullLogs() {
   const [oHead, rHead] = await Promise.all([origin.getBlockNumber(), reactive.getBlockNumber()]);
-  const fetch = async (provider, contract, from, to) =>
-    from > to ? [] : (await provider.getLogs({ address: contract.target, fromBlock: from, toBlock: to }))
-      .map((l) => ({ l, ev: contract.interface.parseLog(l), provider }));
+  // Lasna caps getLogs at 30000 blocks, so walk the range in chunks.
+  const fetch = async (provider, contract, from, to) => {
+    const out = [];
+    for (let a = from; a <= to; a += 10000) {
+      const logs = await provider.getLogs({ address: contract.target, fromBlock: a, toBlock: Math.min(a + 9999, to) });
+      out.push(...logs.map((l) => ({ l, ev: contract.interface.parseLog(l), provider })));
+    }
+    return out;
+  };
   const items = [...(await fetch(origin, vault, fromOrigin, oHead)), ...(await fetch(reactive, rsc, fromReactive, rHead))];
   fromOrigin = oHead + 1;
   fromReactive = rHead + 1;
